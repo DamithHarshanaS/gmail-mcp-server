@@ -1,0 +1,9 @@
+node_modules/
+dist/
+logs/
+
+# Holds your OAuth client secret and access/refresh tokens. Never commit.
+config.json
+
+.DS_Store
+*.log
