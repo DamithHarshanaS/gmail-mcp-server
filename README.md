@@ -164,7 +164,23 @@ npm run build
 
 ### Step 9 — Register with your MCP client
 
-**Claude Code** — add to `.mcp.json` in your project, or to `~/.claude.json` for all projects:
+**Claude Code** — the simplest way is the CLI:
+
+```bash
+claude mcp add gmail -s user -- node /absolute/path/to/gmail-mcp-server/dist/index.js
+```
+
+Restart Claude Code, approve the server when prompted, then check `/mcp` — `gmail` should show as
+connected with 10 tools.
+
+Two things that matter:
+
+- **The path must be absolute and must point at `dist/index.js`**, so Step 8 has to have run first.
+- **`-s user` puts it in your personal config**, making it available in every project. See below for why
+  that is usually the right scope.
+
+Equivalent manual config, if you prefer editing files — `~/.claude.json` for user scope, or `.mcp.json`
+in a project for project scope:
 
 ```json
 {
@@ -177,10 +193,28 @@ npm run build
 }
 ```
 
-Use an absolute path. Restart Claude Code, approve the server when prompted, and check `/mcp` — `gmail`
-should show as connected with 10 tools.
+**Claude Desktop** — same JSON block in `claude_desktop_config.json`.
 
-**Claude Desktop** — same block in `claude_desktop_config.json`.
+### Using this alongside an existing project
+
+This server is self-contained. It shares nothing with any other project, needs no particular directory
+to run from, and works with any codebase you happen to have open.
+
+If you already have another repository cloned and want Gmail tools available while working in it:
+
+1. **Clone this repo somewhere separate — not inside the other project.** Nesting it inside another
+   repository risks it being picked up by that project's npm workspaces, which can install a second,
+   conflicting copy of shared dependencies. A sibling directory or `~/gmail-mcp-server` is fine.
+2. Complete Steps 6–8 in that clone (install, configure, authorize, build).
+3. Register at **user scope** with the `claude mcp add … -s user` command above.
+
+User scope is preferred over adding the server to the other project's `.mcp.json`, because that file is
+usually tracked by its repository — editing it shows up as a local modification and can conflict the
+next time you pull or upgrade. User scope leaves the other project untouched while still giving you the
+Gmail tools inside it.
+
+If a project you work in ever registers its own server also named `gmail`, give one of them a different
+name (for example `gmail-personal`) so the two are unambiguous.
 
 ---
 
