@@ -20,7 +20,7 @@
     "lint": "tsc --noEmit"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.29.0",
+    "@modelcontextprotocol/sdk": "^1.32.0",
     "gaxios": "^7.1.4",
     "google-auth-library": "^10.6.2",
     "googleapis": "^172.0.0",
